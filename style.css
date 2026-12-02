@@ -1,17 +1,21 @@
 /* =========================================
    THE CASE FILES
-   Visual System
+   COMPLETE VISUAL SYSTEM
 ========================================= */
 
 :root {
     --charcoal: #171717;
     --charcoal-light: #242424;
     --paper: #e8e0d5;
+    --paper-light: #f1eadf;
     --paper-dark: #d5cabd;
     --red: #8b1e24;
     --manila: #b99d73;
     --ink: #252525;
     --gray: #85817c;
+    --light-gray: #aaa49d;
+    --border-dark: #3c3c3c;
+    --border-paper: #c9beb0;
 }
 
 
@@ -35,6 +39,14 @@ body {
     font-family: "Inter", sans-serif;
 }
 
+img {
+    max-width: 100%;
+}
+
+p {
+    line-height: 1.7;
+}
+
 
 /* =========================================
    NAVIGATION
@@ -49,7 +61,9 @@ body {
 
     padding: 0 6%;
 
-    border-bottom: 1px solid #3c3c3c;
+    border-bottom: 1px solid var(--border-dark);
+
+    background: var(--charcoal);
 
     font-family: "Special Elite", monospace;
     font-size: 0.75rem;
@@ -86,10 +100,11 @@ body {
     width: 8px;
     height: 8px;
 
-    background: var(--red);
-    border-radius: 50%;
-
     display: inline-block;
+
+    background: var(--red);
+
+    border-radius: 50%;
 }
 
 
@@ -111,9 +126,6 @@ body {
     overflow: hidden;
 }
 
-
-/* subtle evidence lines */
-
 .hero::before {
     content: "";
 
@@ -129,9 +141,6 @@ body {
     right: -180px;
     top: 50px;
 }
-
-
-/* confidential label */
 
 .classification {
     position: absolute;
@@ -166,7 +175,6 @@ body {
     font-family: "Special Elite", monospace;
 
     font-size: 0.85rem;
-
     letter-spacing: 3px;
 
     margin-bottom: 20px;
@@ -212,9 +220,9 @@ body {
 }
 
 .description {
-    max-width: 620px;
+    max-width: 650px;
 
-    color: #aaa49d;
+    color: var(--light-gray);
 
     line-height: 1.8;
 
@@ -250,12 +258,13 @@ body {
 
 .investigate-button:hover {
     background: var(--paper);
+
     color: var(--charcoal);
 }
 
 
 /* =========================================
-   CASE STATISTICS
+   HERO STATISTICS
 ========================================= */
 
 .case-stats {
@@ -263,19 +272,19 @@ body {
 
     margin-top: 70px;
 
-    border-top: 1px solid #3c3c3c;
+    border-top: 1px solid var(--border-dark);
 
-    max-width: 850px;
+    max-width: 900px;
 }
 
 .stat {
-    min-width: 200px;
+    min-width: 220px;
 
     padding: 25px 40px 10px 0;
 
     margin-right: 40px;
 
-    border-right: 1px solid #3c3c3c;
+    border-right: 1px solid var(--border-dark);
 }
 
 .evidence-label {
@@ -310,7 +319,7 @@ body {
 
 
 /* =========================================
-   EVIDENCE SECTION
+   LIGHT / EVIDENCE SECTIONS
 ========================================= */
 
 .evidence-section {
@@ -335,15 +344,17 @@ body {
     margin-bottom: 15px;
 }
 
-.evidence-section h2 {
+.evidence-section h2,
+.findings-section h2 {
     font-family: "Oswald", sans-serif;
 
-    font-size: 4rem;
+    font-size: clamp(3rem, 6vw, 4rem);
 
     font-weight: 500;
 
     margin-bottom: 25px;
 }
+
 
 /* =========================================
    INVESTIGATION SUMMARY
@@ -351,29 +362,28 @@ body {
 
 .investigation-grid {
     display: grid;
+
     grid-template-columns: 1.4fr 0.8fr;
+
     gap: 25px;
 
-    max-width: 1150px;
+    max-width: 1200px;
+
     margin-top: 50px;
 }
-
-
-/* CASE DOCUMENT */
 
 .case-document {
     position: relative;
 
-    background: #f1eadf;
+    background: var(--paper-light);
 
-    border: 1px solid #c9beb0;
+    border: 1px solid var(--border-paper);
 
     padding: 35px;
 
     box-shadow:
         0 8px 20px rgba(37, 37, 37, 0.08);
 }
-
 
 .document-label {
     display: block;
@@ -389,8 +399,28 @@ body {
     margin-bottom: 18px;
 }
 
+.case-document h4 {
+    font-family: "Oswald", sans-serif;
 
-/* RESEARCH QUESTION */
+    font-size: 1.5rem;
+
+    font-weight: 500;
+
+    margin-bottom: 20px;
+}
+
+.case-document p {
+    color: #615c56;
+
+    font-size: 0.9rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   RESEARCH QUESTION
+========================================= */
 
 .research-question {
     border-left: 5px solid var(--red);
@@ -400,6 +430,7 @@ body {
     font-family: "Oswald", sans-serif;
 
     font-size: 2rem;
+
     font-weight: 500;
 
     line-height: 1.25;
@@ -408,35 +439,24 @@ body {
 }
 
 .research-question p {
-    color: #615c56;
-
     max-width: 700px;
-
-    line-height: 1.8;
-
-    font-size: 0.9rem;
 }
 
 
-/* TARGET */
-
-.target-card h4,
-.evidence-used h4,
-.excluded-evidence h4 {
-    font-family: "Oswald", sans-serif;
-
-    font-size: 1.5rem;
-
-    margin-bottom: 20px;
-}
-
+/* =========================================
+   TARGET
+========================================= */
 
 .status-options {
     display: grid;
+
     grid-template-columns: 1fr 1fr;
 
     border-top: 1px solid #bbb0a4;
+
     border-bottom: 1px solid #bbb0a4;
+
+    margin-bottom: 20px;
 }
 
 .status-options div {
@@ -464,10 +484,13 @@ body {
 }
 
 
-/* EVIDENCE TAGS */
+/* =========================================
+   PREDICTOR TAGS
+========================================= */
 
 .evidence-tags {
     display: flex;
+
     flex-wrap: wrap;
 
     gap: 10px;
@@ -478,37 +501,37 @@ body {
 
     padding: 8px 12px;
 
+    background: #e4d9ca;
+
     font-family: "Special Elite", monospace;
 
     font-size: 0.7rem;
-
-    background: #e4d9ca;
 }
 
 
-/* EXCLUDED EVIDENCE */
+/* =========================================
+   EXCLUDED EVIDENCE
+========================================= */
 
 .excluded-evidence p {
-    color: #615c56;
-
-    line-height: 1.7;
-
     margin-bottom: 25px;
-
-    font-size: 0.9rem;
 }
 
 .redacted-lines {
     display: flex;
+
     flex-direction: column;
 
     gap: 8px;
+
+    margin-bottom: 25px;
 }
 
 .redacted-lines span {
     width: fit-content;
 
     background: var(--ink);
+
     color: var(--paper);
 
     padding: 5px 10px;
@@ -520,12 +543,14 @@ body {
     letter-spacing: 2px;
 }
 
+
 /* =========================================
-   EXAMINING THE EVIDENCE
+   DARK FINDINGS SECTIONS
 ========================================= */
 
 .findings-section {
     background: var(--charcoal);
+
     color: var(--paper);
 
     padding: 100px 9%;
@@ -537,17 +562,8 @@ body {
     margin-bottom: 55px;
 }
 
-.findings-section h2 {
-    font-family: "Oswald", sans-serif;
-
-    font-size: 4rem;
-    font-weight: 500;
-
-    margin-bottom: 20px;
-}
-
 .findings-intro {
-    color: #aaa49d;
+    color: var(--light-gray);
 
     line-height: 1.8;
 
@@ -555,7 +571,9 @@ body {
 }
 
 
-/* FINDING CARDS */
+/* =========================================
+   FINDING CARDS
+========================================= */
 
 .finding-grid {
     display: grid;
@@ -565,10 +583,12 @@ body {
     gap: 25px;
 
     max-width: 1250px;
+
+    margin-bottom: 60px;
 }
 
 .finding-card {
-    border: 1px solid #3c3c3c;
+    border: 1px solid var(--border-dark);
 
     padding: 30px;
 
@@ -593,47 +613,349 @@ body {
     font-family: "Oswald", sans-serif;
 
     font-size: 2rem;
+
     font-weight: 500;
 
     margin-bottom: 20px;
 }
 
-.finding-placeholder {
-    min-height: 230px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--paper);
-
-    color: var(--gray);
-
-    font-family: "Special Elite", monospace;
-
-    font-size: 0.7rem;
-
-    letter-spacing: 2px;
-
-    margin-bottom: 25px;
-}
-
 .finding-card p {
-    color: #aaa49d;
+    color: var(--light-gray);
 
     font-size: 0.85rem;
 
     line-height: 1.7;
 }
 
+
 /* =========================================
-   MOBILE
+   CHARTS IN FINDING CARDS
+========================================= */
+
+.finding-chart {
+    width: 100%;
+
+    background: white;
+
+    margin-bottom: 25px;
+
+    overflow: hidden;
+}
+
+.finding-chart img {
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+}
+
+
+/* =========================================
+   REPORT VISUALS
+========================================= */
+
+.report-visual {
+    max-width: 1000px;
+
+    margin: 60px auto 0;
+
+    padding: 35px;
+
+    background: var(--paper-light);
+
+    border: 1px solid var(--border-paper);
+
+    box-shadow:
+        0 8px 20px rgba(37, 37, 37, 0.08);
+}
+
+.report-visual img {
+    display: block;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    height: auto;
+
+    margin: 20px auto 25px;
+
+    background: white;
+}
+
+.report-visual p {
+    max-width: 800px;
+
+    margin: 0 auto;
+
+    color: #615c56;
+
+    font-size: 0.9rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   MODEL SUMMARY
+========================================= */
+
+.model-summary {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    max-width: 1100px;
+
+    margin: 60px auto;
+}
+
+.model-result {
+    position: relative;
+
+    background: var(--paper-light);
+
+    border: 1px solid var(--border-paper);
+
+    padding: 30px 22px;
+
+    text-align: center;
+}
+
+.model-result span {
+    display: block;
+
+    color: var(--red);
+
+    font-family: "Special Elite", monospace;
+
+    font-size: 0.6rem;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+.model-result strong {
+    display: block;
+
+    color: var(--ink);
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 2.6rem;
+
+    font-weight: 500;
+
+    margin-bottom: 8px;
+}
+
+.model-result p {
+    color: #615c56;
+
+    font-size: 0.65rem;
+
+    letter-spacing: 1px;
+
+    line-height: 1.5;
+}
+
+.selected-model {
+    border: 2px solid var(--red);
+}
+
+.selected-model::after {
+    content: "BEST OVERALL";
+
+    position: absolute;
+
+    top: -11px;
+    right: 15px;
+
+    background: var(--red);
+
+    color: var(--paper);
+
+    padding: 5px 8px;
+
+    font-family: "Special Elite", monospace;
+
+    font-size: 0.55rem;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   CONCLUSION BLOCKS
+========================================= */
+
+.conclusion-block {
+    max-width: 1100px;
+
+    margin: 35px auto 0;
+
+    padding: 40px;
+
+    border: 1px solid var(--border-dark);
+
+    background: #1c1c1c;
+}
+
+.conclusion-block h3 {
+    font-family: "Oswald", sans-serif;
+
+    font-size: 2rem;
+
+    font-weight: 500;
+
+    margin-bottom: 20px;
+}
+
+.conclusion-block p {
+    color: var(--light-gray);
+
+    font-size: 0.95rem;
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+.conclusion-block p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   POSTER
+========================================= */
+
+.poster-block {
+    max-width: 1100px;
+
+    margin: 50px auto 0;
+
+    padding: 40px;
+
+    background: var(--paper);
+
+    color: var(--ink);
+
+    border: 1px solid var(--paper-dark);
+}
+
+.poster-block h3 {
+    font-family: "Oswald", sans-serif;
+
+    font-size: 2rem;
+
+    font-weight: 500;
+
+    margin-bottom: 25px;
+}
+
+.poster-block a {
+    display: block;
+
+    text-decoration: none;
+}
+
+.poster-block img {
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    border: 1px solid var(--paper-dark);
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.poster-block img:hover {
+    transform: scale(1.01);
+
+    opacity: 0.95;
+}
+
+.poster-block p {
+    color: #615c56;
+
+    font-size: 0.8rem;
+
+    margin-top: 15px;
+
+    font-family: "Special Elite", monospace;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding: 45px 9%;
+
+    background: #101010;
+
+    border-top: 1px solid var(--border-dark);
+
+    color: var(--gray);
+
+    font-size: 0.75rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .finding-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .model-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .finding-card {
+        max-width: 800px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
 ========================================= */
 
 @media (max-width: 800px) {
 
+    .navbar {
+        padding: 0 7%;
+    }
+
     .nav-links {
         display: none;
+    }
+
+    .case-status {
+        font-size: 0.65rem;
     }
 
     .hero {
@@ -645,24 +967,94 @@ body {
         font-size: 5rem;
     }
 
+    .hero h2 {
+        font-size: 1.7rem;
+    }
+
     .classification {
         display: none;
     }
 
     .case-stats {
         flex-direction: column;
+
+        width: 100%;
     }
 
     .stat {
         border-right: none;
-        border-bottom: 1px solid #3c3c3c;
+
+        border-bottom: 1px solid var(--border-dark);
 
         margin-right: 0;
+
+        width: 100%;
     }
-   .investigation-grid {
-    grid-template-columns: 1fr;
-   }
-   .finding-grid {
-    grid-template-columns: 1fr;
-   }
+
+    .evidence-section,
+    .findings-section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .investigation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .finding-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .model-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .report-visual,
+    .poster-block,
+    .conclusion-block {
+        padding: 25px;
+    }
+
+    .site-footer {
+        flex-direction: column;
+
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 500px) {
+
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+    .evidence-section h2,
+    .findings-section h2 {
+        font-size: 2.7rem;
+    }
+
+    .research-question h3 {
+        font-size: 1.6rem;
+    }
+
+    .status-options {
+        grid-template-columns: 1fr;
+    }
+
+    .status-options div:first-child {
+        border-right: none;
+
+        border-bottom: 1px solid #bbb0a4;
+    }
+
+    .case-document,
+    .finding-card {
+        padding: 22px;
+    }
 }
