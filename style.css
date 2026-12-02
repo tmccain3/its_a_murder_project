@@ -499,13 +499,17 @@ p {
 .evidence-tags span {
     border: 1px solid #b9ad9e;
 
-    padding: 8px 12px;
+    padding: 14px 20px;
 
     background: #e4d9ca;
 
     font-family: "Special Elite", monospace;
 
-    font-size: 0.7rem;
+    font-size: 0.85rem;
+
+    min-width: 125px;
+
+    text-align: center;
 }
 
 
