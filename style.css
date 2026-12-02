@@ -658,7 +658,7 @@ p {
 .report-visual {
     max-width: 760px;
 
-    margin: 55px auto 0;
+    margin: 55px 0 0 0;
 
     padding: 28px;
 
@@ -673,13 +673,14 @@ p {
 .report-visual img {
     display: block;
 
-    width: auto;
-    max-width: 100%;
+    width: 100%;
+    height: auto;
+
     max-height: 430px;
 
     object-fit: contain;
 
-    margin: 18px auto 22px;
+    margin: 18px 0 22px 0;
 
     background: white;
 }
@@ -687,7 +688,7 @@ p {
 .report-visual p {
     max-width: 680px;
 
-    margin: 0 auto;
+    margin: 0;
 
     color: #615c56;
 
@@ -695,7 +696,6 @@ p {
 
     line-height: 1.7;
 }
-
 
 /* =========================================
    MODEL SUMMARY
@@ -823,7 +823,7 @@ p {
 .conclusion-block {
     max-width: 1000px;
 
-    margin: 0 auto;
+    margin: 0;
 
     padding: 40px 0;
 
@@ -842,7 +842,6 @@ p {
     font-family: "Oswald", sans-serif;
 
     font-size: 2rem;
-
     font-weight: 500;
 
     margin-bottom: 18px;
@@ -857,7 +856,7 @@ p {
 
     line-height: 1.8;
 
-    margin-bottom: 15px;
+    margin: 0 0 15px 0;
 }
 
 .conclusion-block p:last-child {
