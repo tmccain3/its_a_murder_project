@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,15 +11,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&family=Special+Elite&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&family=Special+Elite&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
+
 <body>
 
-    <!-- Navigation -->
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
     <nav class="navbar">
 
         <div class="case-number">
@@ -27,20 +33,23 @@
 
         <div class="nav-links">
             <a href="#case">THE CASE</a>
-            <a href="#evidence">EVIDENCE</a>
-            <a href="#models">SUSPECTS</a>
-            <a href="#verdict">VERDICT</a>
+            <a href="#evidence">INVESTIGATION</a>
+            <a href="#report">THE REPORT</a>
+            <a href="#findings">FINAL FINDINGS</a>
         </div>
 
         <div class="case-status">
             <span class="status-dot"></span>
-            OPEN CASE
+            CASE CLOSED
         </div>
 
     </nav>
 
 
-    <!-- Hero -->
+    <!-- =====================================================
+         THE CASE / HERO
+    ====================================================== -->
+
     <main class="hero" id="case">
 
         <div class="classification">
@@ -68,8 +77,8 @@
 
             <p class="description">
                 A machine learning investigation examining whether
-                characteristics of homicide incidents can help distinguish
-                solved cases from unsolved cases.
+                victim, incident, time, and place characteristics can help
+                distinguish solved homicide cases from unsolved cases.
             </p>
 
             <a class="investigate-button" href="#evidence">
@@ -79,7 +88,8 @@
         </div>
 
 
-        <!-- Stats -->
+        <!-- Case Statistics -->
+
         <section class="case-stats">
 
             <div class="stat">
@@ -90,14 +100,14 @@
 
             <div class="stat">
                 <span class="evidence-label">EVIDENCE 02</span>
-                <strong>2</strong>
-                <p>OUTCOMES</p>
+                <strong>1976–2025</strong>
+                <p>YEARS OF DATA</p>
             </div>
 
             <div class="stat">
                 <span class="evidence-label">EVIDENCE 03</span>
                 <strong>4</strong>
-                <p>MODELS</p>
+                <p>MODELS TESTED</p>
             </div>
 
         </section>
@@ -105,7 +115,10 @@
     </main>
 
 
-    <!-- Placeholder for our next section -->
+    <!-- =====================================================
+         INVESTIGATION
+    ====================================================== -->
+
     <section class="evidence-section" id="evidence">
 
         <p class="section-number">
@@ -114,177 +127,637 @@
 
         <h2>THE INVESTIGATION</h2>
 
+
         <div class="investigation-grid">
 
-    <!-- Research Question -->
-    <div class="case-document research-question">
+            <!-- Research Question -->
 
-        <span class="document-label">PRIMARY QUESTION</span>
+            <div class="case-document research-question">
 
-        <h3>
-            Can characteristics of homicide incidents in North Carolina
-            predict whether a case is solved or unsolved?
-        </h3>
+                <span class="document-label">
+                    PRIMARY QUESTION
+                </span>
 
-        <p>
-            The investigation uses binary classification to examine whether
-            information known about a homicide incident contains meaningful
-            predictive information about case resolution.
-        </p>
+                <h3>
+                    Using only information known without identifying an
+                    offender, how well can victim, incident, time, and place
+                    characteristics predict whether a North Carolina homicide
+                    is solved?
+                </h3>
 
-    </div>
+                <p>
+                    The target is case resolution:
+                    <strong>Solved = 1</strong> and
+                    <strong>Unsolved = 0</strong>.
+                    The project uses binary classification to compare several
+                    machine learning approaches.
+                </p>
 
-
-    <!-- Target -->
-    <div class="case-document target-card">
-
-        <span class="document-label">TARGET // 01</span>
-
-        <h4>CASE STATUS</h4>
-
-        <div class="status-options">
-
-            <div>
-                <strong>SOLVED</strong>
-                <span>1</span>
             </div>
 
-            <div>
-                <strong>UNSOLVED</strong>
-                <span>0</span>
+
+            <!-- Target -->
+
+            <div class="case-document target-card">
+
+                <span class="document-label">
+                    TARGET // 01
+                </span>
+
+                <h4>CASE STATUS</h4>
+
+                <div class="status-options">
+
+                    <div>
+                        <strong>SOLVED</strong>
+                        <span>80.1%</span>
+                    </div>
+
+                    <div>
+                        <strong>UNSOLVED</strong>
+                        <span>19.9%</span>
+                    </div>
+
+                </div>
+
+                <p>
+                    “Solved” means an offender was reported in the
+                    Supplementary Homicide Reports. It does not necessarily
+                    mean an arrest occurred.
+                </p>
+
+            </div>
+
+
+            <!-- Predictors -->
+
+            <div class="case-document evidence-used">
+
+                <span class="document-label">
+                    ADMISSIBLE EVIDENCE
+                </span>
+
+                <h4>12 FINAL PREDICTORS</h4>
+
+                <div class="evidence-tags">
+                    <span>Victim Age</span>
+                    <span>Victim Sex</span>
+                    <span>Victim Race</span>
+                    <span>Victim Ethnicity</span>
+                    <span>Weapon</span>
+                    <span>Homicide Type</span>
+                    <span>Victim Count</span>
+                    <span>Year</span>
+                    <span>Month</span>
+                    <span>MSA</span>
+                    <span>Agency Type</span>
+                    <span>Age Unknown</span>
+                </div>
+
+            </div>
+
+
+            <!-- Leakage -->
+
+            <div class="case-document excluded-evidence">
+
+                <span class="document-label">
+                    EXCLUDED FROM MODEL
+                </span>
+
+                <h4>LEAKAGE & EXCLUSIONS</h4>
+
+                <p>
+                    Variables that could reveal information learned after
+                    identifying an offender were excluded from predictive
+                    modeling.
+                </p>
+
+                <div class="redacted-lines">
+                    <span>OFFENDER DATA</span>
+                    <span>RELATIONSHIP</span>
+                    <span>SITUATION</span>
+                    <span>CIRCUMSTANCE</span>
+                </div>
+
+                <p>
+                    This was important because 100% of unsolved cases listed
+                    offender sex as unknown, meaning that field effectively
+                    revealed the outcome.
+                </p>
+
             </div>
 
         </div>
-
-    </div>
-
-
-    <!-- Evidence Used -->
-    <div class="case-document evidence-used">
-
-        <span class="document-label">ADMISSIBLE EVIDENCE</span>
-
-        <h4>12 FINAL PREDICTORS</h4>
-
-        <div class="evidence-tags">
-            <span>Victim Age</span>
-            <span>Victim Sex</span>
-            <span>Victim Race</span>
-            <span>Victim Ethnicity</span>
-            <span>Weapon</span>
-            <span>Homicide Type</span>
-            <span>Victim Count</span>
-            <span>Year</span>
-            <span>Month</span>
-            <span>MSA</span>
-            <span>Agency Type</span>
-            <span>Age Unknown</span>
-        </div>
-
-    </div>
-
-
-    <!-- Excluded -->
-    <div class="case-document excluded-evidence">
-
-        <span class="document-label">EXCLUDED FROM MODEL</span>
-
-        <h4>LEAKAGE & EXCLUSIONS</h4>
-
-        <p>
-            Offender information and other fields that could reveal information
-            learned during an investigation were excluded from predictive modeling.
-        </p>
-
-        <div class="redacted-lines">
-            <span>OFFENDER DATA</span>
-            <span>RELATIONSHIP</span>
-            <span>SITUATION</span>
-            <span>CIRCUMSTANCE</span>
-        </div>
-
-    </div>
-
-</div>
 
     </section>
 
 
-    <!-- Model placeholder -->
-    <!-- Examining the Evidence -->
-<section class="findings-section">
+    <!-- =====================================================
+         EXAMINING THE EVIDENCE
+    ====================================================== -->
 
-    <div class="findings-heading">
+    <section class="findings-section">
+
+        <div class="findings-heading">
+
+            <p class="section-number">
+                EVIDENCE FILE // 002
+            </p>
+
+            <h2>EXAMINING THE EVIDENCE</h2>
+
+            <p class="findings-intro">
+                Exploratory analysis identified differences in homicide
+                resolution across incident characteristics, time, and
+                geography.
+            </p>
+
+        </div>
+
+
+        <div class="finding-grid">
+
+            <!-- Weapon -->
+
+            <article class="finding-card">
+
+                <span class="finding-number">
+                    EXHIBIT A
+                </span>
+
+                <h3>WEAPON</h3>
+
+                <div class="finding-chart">
+                    <img
+                        src="rate by weapon.png"
+                        alt="Homicide case resolution rate by weapon type">
+                </div>
+
+                <p>
+                    Weapon type showed substantial differences in resolution
+                    rates. Among weapon categories with at least 100 cases,
+                    “Other gun” cases were solved least often at 58.6%.
+                    Weapon later became the strongest predictor in the final
+                    model.
+                </p>
+
+            </article>
+
+
+            <!-- Year -->
+
+            <article class="finding-card">
+
+                <span class="finding-number">
+                    EXHIBIT B
+                </span>
+
+                <h3>YEAR</h3>
+
+                <div class="finding-chart">
+                    <img
+                        src="rate over time.png"
+                        alt="Homicide case resolution rate from 1976 through 2025">
+                </div>
+
+                <p>
+                    Resolution rates declined from roughly 90% in the late
+                    1970s to a low near 68% in 2016 before rebounding.
+                    Year became the second most important predictor in the
+                    final model.
+                </p>
+
+            </article>
+
+
+            <!-- Geography -->
+
+            <article class="finding-card">
+
+                <span class="finding-number">
+                    EXHIBIT C
+                </span>
+
+                <h3>GEOGRAPHY</h3>
+
+                <div class="finding-chart">
+                    <img
+                        src="rate by metro.png"
+                        alt="Homicide case resolution rate by metropolitan statistical area">
+                </div>
+
+                <p>
+                    Resolution rates varied across metropolitan statistical
+                    areas. MSA contributed additional geographic information
+                    to the final predictive model.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         THE REPORT
+    ====================================================== -->
+
+    <section class="evidence-section" id="report">
+
         <p class="section-number">
-            EVIDENCE FILE // 002
+            CASE REPORT // 003
         </p>
 
-        <h2>EXAMINING THE EVIDENCE</h2>
+        <h2>THE REPORT</h2>
 
-        <p class="findings-intro">
-            Exploratory analysis identified differences in case resolution
-            across incident characteristics, time, and geography.
+
+        <div class="investigation-grid">
+
+            <!-- Dataset -->
+
+            <div class="case-document">
+
+                <span class="document-label">
+                    DATA
+                </span>
+
+                <h4>31,074 HOMICIDE RECORDS</h4>
+
+                <p>
+                    The analysis uses FBI Supplementary Homicide Reports
+                    compiled by the Murder Accountability Project and covers
+                    North Carolina homicide records from 1976 through 2025.
+                </p>
+
+            </div>
+
+
+            <!-- Preparation -->
+
+            <div class="case-document">
+
+                <span class="document-label">
+                    PREPARATION
+                </span>
+
+                <h4>CLEAN BEFORE MODELING</h4>
+
+                <p>
+                    Ages coded as 999 were treated as unknown and represented
+                    with an additional flag. Rare categories were grouped where
+                    appropriate, and leakage-prone offender information was
+                    excluded.
+                </p>
+
+            </div>
+
+
+            <!-- Split -->
+
+            <div class="case-document">
+
+                <span class="document-label">
+                    VALIDATION
+                </span>
+
+                <h4>80 / 20 STRATIFIED SPLIT</h4>
+
+                <p>
+                    The data were split into 24,859 training records and
+                    6,215 test records. Five-fold stratified cross-validation
+                    was also used to check whether model performance remained
+                    stable across different subsets of the data.
+                </p>
+
+            </div>
+
+
+            <!-- Metrics -->
+
+            <div class="case-document">
+
+                <span class="document-label">
+                    EVALUATION
+                </span>
+
+                <h4>MORE THAN ACCURACY</h4>
+
+                <p>
+                    ROC-AUC, unsolved recall, precision, and F1 were emphasized.
+                    Accuracy alone was not sufficient because approximately
+                    80% of cases were solved.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Class Balance -->
+
+        <div class="report-visual">
+
+            <span class="document-label">
+                EXHIBIT D // CLASS BALANCE
+            </span>
+
+            <img
+                src="solved vs unsolved.png"
+                alt="Solved versus unsolved homicide cases">
+
+            <p>
+                A majority-class model could achieve about 80% accuracy by
+                predicting every case as solved, but it would identify none of
+                the unsolved cases.
+            </p>
+
+        </div>
+
+
+        <!-- Model Comparison -->
+
+        <div class="report-visual">
+
+            <span class="document-label">
+                EXHIBIT E // MODEL COMPARISON
+            </span>
+
+            <img
+                src="predict perf by model.png"
+                alt="ROC-AUC comparison of the four machine learning models">
+
+            <p>
+                Gradient Boosting produced the strongest overall test
+                performance with a ROC-AUC of 0.726. Random Forest followed
+                closely at 0.721.
+            </p>
+
+        </div>
+
+
+        <!-- Model Summary -->
+
+        <div class="model-summary">
+
+            <div class="model-result">
+                <span>BASELINE</span>
+                <strong>0.696</strong>
+                <p>LOGISTIC REGRESSION ROC-AUC</p>
+            </div>
+
+            <div class="model-result">
+                <span>MODEL 01</span>
+                <strong>0.675</strong>
+                <p>DECISION TREE ROC-AUC</p>
+            </div>
+
+            <div class="model-result">
+                <span>MODEL 02</span>
+                <strong>0.721</strong>
+                <p>RANDOM FOREST ROC-AUC</p>
+            </div>
+
+            <div class="model-result selected-model">
+                <span>SELECTED MODEL</span>
+                <strong>0.726</strong>
+                <p>GRADIENT BOOSTING ROC-AUC</p>
+            </div>
+
+        </div>
+
+
+        <!-- Confusion Matrix -->
+
+        <div class="report-visual">
+
+            <span class="document-label">
+                EXHIBIT F // MODEL ERRORS
+            </span>
+
+            <img
+                src="gb confusion matrix.png"
+                alt="Gradient Boosting confusion matrix">
+
+            <p>
+                Gradient Boosting correctly identified 812 of 1,234 unsolved
+                cases, or 65.8%. It missed 422 unsolved cases and incorrectly
+                flagged 1,621 solved cases as unsolved.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FINAL FINDINGS
+    ====================================================== -->
+
+    <section class="findings-section" id="findings">
+
+        <div class="findings-heading">
+
+            <p class="section-number">
+                FINAL REPORT // CASE CLOSED
+            </p>
+
+            <h2>FINAL FINDINGS</h2>
+
+            <p class="findings-intro">
+                The investigation found useful predictive patterns, but also
+                important limitations.
+            </p>
+
+        </div>
+
+
+        <div class="finding-grid">
+
+            <!-- Finding 1 -->
+
+            <article class="finding-card">
+
+                <span class="finding-number">
+                    FINDING 01
+                </span>
+
+                <h3>MODERATE SIGNAL</h3>
+
+                <p>
+                    Case characteristics contain useful but moderate
+                    predictive information. The strongest model achieved a
+                    ROC-AUC of 0.726 rather than near-perfect discrimination.
+                </p>
+
+            </article>
+
+
+            <!-- Finding 2 -->
+
+            <article class="finding-card">
+
+                <span class="finding-number">
+                    FINDING 02
+                </span>
+
+                <h3>WEAPON & YEAR</h3>
+
+                <p>
+                    Weapon and year contributed most strongly to Gradient
+                    Boosting predictions. Weapon represented approximately
+                    40.4% of total feature importance and year approximately
+                    22%.
+                </p>
+
+            </article>
+
+
+            <!-- Finding 3 -->
+
+            <article class="finding-card">
+
+                <span class="finding-number">
+                    FINDING 03
+                </span>
+
+                <h3>NOT CAUSATION</h3>
+
+                <p>
+                    These results identify associations, not causes. The model
+                    cannot explain why a homicide is solved and should not be
+                    used to determine the priority of individual cases.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <!-- Society / Ethics -->
+
+        <div class="conclusion-block">
+
+            <span class="document-label">
+                MODELING & SOCIETY
+            </span>
+
+            <h3>USE WITH CAUTION</h3>
+
+            <p>
+                Approximately one in three unsolved cases was missed, and many
+                cases predicted to remain unsolved were actually solved.
+                Historical homicide records may also reflect differences in
+                investigative attention, reporting, and institutional
+                resources. A model trained on those records can reproduce
+                those patterns.
+            </p>
+
+            <p>
+                The results are therefore best suited for research and broad
+                pattern analysis with human review. They should not be used
+                alone for case-level decisions or resource allocation.
+            </p>
+
+        </div>
+
+
+        <!-- Conclusion -->
+
+        <div class="conclusion-block">
+
+            <span class="document-label">
+                CONCLUSION
+            </span>
+
+            <h3>THE VERDICT</h3>
+
+            <p>
+                North Carolina homicide characteristics provide meaningful
+                but limited information about whether a case is solved.
+                Gradient Boosting provided the strongest overall balance of
+                performance, while Random Forest performed nearly as well.
+                Weapon type and year were the most influential predictors.
+            </p>
+
+            <p>
+                The project demonstrates that machine learning can identify
+                broad patterns in homicide resolution, but predictive
+                performance remains too limited for determining the outcome
+                of an individual case.
+            </p>
+
+        </div>
+
+
+        <!-- Poster -->
+
+        <div class="poster-block">
+
+            <span class="document-label">
+                FINAL PROJECT POSTER
+            </span>
+
+            <h3>CASE SUMMARY</h3>
+
+            <a
+                href="group6_poster.png"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <img
+                    src="group6_poster.png"
+                    alt="Final DTSC 2302 North Carolina homicide project poster">
+
+            </a>
+
+            <p>
+                Select the poster to view the full project summary.
+            </p>
+
+        </div>
+
+
+        <!-- Next Steps -->
+
+        <div class="conclusion-block">
+
+            <span class="document-label">
+                NEXT STEPS
+            </span>
+
+            <h3>UNRESOLVED QUESTIONS</h3>
+
+            <p>
+                Future work could compare model errors across victim race,
+                sex, county, and agency; incorporate agency staffing and
+                community-level Census data; and validate the approach using
+                homicide records from other states.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <p>
+            DTSC 2302: Modeling and Society
+            <br>
+            School of Data Science • UNC Charlotte
         </p>
-    </div>
 
+        <p>
+            Teona McCain • Elena Arroyo • Mo Balogun
+        </p>
 
-    <div class="finding-grid">
-
-        <article class="finding-card">
-            <span class="finding-number">EXHIBIT A</span>
-
-            <h3>WEAPON</h3>
-
-            <div class="finding-placeholder">
-                CHART COMING NEXT
-            </div>
-
-            <p>
-                Weapon type showed meaningful differences in homicide
-                case-resolution rates and later became the most important
-                predictor in the final model.
-            </p>
-        </article>
-
-
-        <article class="finding-card">
-            <span class="finding-number">EXHIBIT B</span>
-
-            <h3>YEAR</h3>
-
-            <div class="finding-placeholder">
-                CHART COMING NEXT
-            </div>
-
-            <p>
-                Case-resolution rates changed over time, making year an
-                important temporal predictor in the final model.
-            </p>
-        </article>
-
-
-        <article class="finding-card">
-            <span class="finding-number">EXHIBIT C</span>
-
-            <h3>GEOGRAPHY</h3>
-
-            <div class="finding-placeholder">
-                CHART COMING NEXT
-            </div>
-
-            <p>
-                Resolution rates varied across metropolitan statistical
-                areas, indicating that geographic context also contributed
-                predictive information.
-            </p>
-        </article>
-
-    </div>
-
-</section>
-
-    <!-- Verdict placeholder -->
-    <section id="verdict"></section>
+    </footer>
 
 
 </body>
