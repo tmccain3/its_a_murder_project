@@ -1053,3 +1053,162 @@ p {
         padding: 22px;
     }
 }
+
+/* =========================================
+   FULL REPORT PAGE
+========================================= */
+
+.report-page-header {
+    padding: 80px 9% 60px;
+
+    background: var(--charcoal);
+    color: var(--paper);
+}
+
+.report-page-header h1 {
+    font-family: "Oswald", sans-serif;
+
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 500;
+
+    line-height: 1;
+
+    margin-bottom: 25px;
+}
+
+.report-page-header h2 {
+    max-width: 850px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 2rem;
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    margin-bottom: 25px;
+}
+
+.report-page-header p {
+    color: var(--light-gray);
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   FULL REPORT DOCUMENT
+========================================= */
+
+.full-report-section {
+    padding: 70px 9% 90px;
+
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.report-file-heading {
+    margin-bottom: 35px;
+}
+
+.report-file-heading h2 {
+    font-family: "Oswald", sans-serif;
+
+    font-size: 3rem;
+    font-weight: 500;
+
+    margin-bottom: 10px;
+}
+
+.report-file-heading p:last-child {
+    color: #615c56;
+}
+
+
+/* PDF VIEWER */
+
+.pdf-container {
+    width: 100%;
+    max-width: 1100px;
+
+    height: 900px;
+
+    margin: 0;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border-paper);
+
+    box-shadow:
+        0 8px 20px rgba(37, 37, 37, 0.10);
+}
+
+.pdf-container iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+
+/* OPEN REPORT BUTTON */
+
+.report-open-link {
+    max-width: 1100px;
+
+    margin-top: 25px;
+}
+
+.report-open-link a {
+    display: inline-block;
+
+    padding: 14px 22px;
+
+    background: var(--charcoal);
+    color: var(--paper);
+
+    border: 1px solid var(--charcoal);
+
+    font-family: "Special Elite", monospace;
+
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.report-open-link a:hover {
+    background: var(--red);
+
+    border-color: var(--red);
+}
+
+
+/* =========================================
+   REPORT PAGE MOBILE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .report-page-header,
+    .full-report-section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .report-page-header h1 {
+        font-size: 4rem;
+    }
+
+    .report-page-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .pdf-container {
+        height: 700px;
+    }
+}
